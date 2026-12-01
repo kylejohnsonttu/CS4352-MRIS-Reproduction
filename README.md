@@ -198,3 +198,92 @@ For instance, given that sorting is used, there is a possibility that two jobs y
 The `DOWNSAMPLE_OFFSET` factor is randomized across runs so that each run selects a different subset of jobs to schedule. However, as the downsampling occurs by evenly selecting every fixed number of jobs so as to evenly represent jobs released in the 12.5-day time window, we generally expect results to not vary wildly between one run to the next. However when the number of jobs being scheduled is small, this effect may be more pronounced.
 
 The machine resources capacities are represented by floating point values and some jobs may be permitted to be scheduled when simulated on platform/library and not the other.
+
+---
+
+## CS4352 Research Reproduction
+
+This repository contains a reproduction of the experiments from:
+
+**Online Non-preemptive Multi-Resource Scheduling for Weighted Completion Time on Multiple Machines**
+
+Donney Fan and Ben Liang, ICPP 2024.
+
+Paper: https://doi.org/10.1145/3673038.3673149
+
+Original implementation:
+https://github.com/DonneyF/icpp-2024-mris
+
+### Reproduction Overview
+
+This project reproduces the paper's scheduling experiments using
+the authors' implementation and Microsoft Azure workload traces.
+
+The experiments compare scheduling heuristics, knapsack approaches,
+job scaling, machine scaling, queueing delay, and resource scaling.
+
+### Experimental Environment
+
+- Hardware: Apple M2 Pro MacBook Pro
+- Memory: 16 GB
+- Workload: Microsoft Azure traces
+- Metric: Average weighted completion time
+- Maximum job count: 256,000
+
+Smaller workloads were repeated three times, while larger
+configurations were executed once due to computational cost.
+
+The 256,000-job benchmark required approximately 53 hours.
+
+### Reproduced Figures
+
+The final figures are available in `reproduction-plots/`:
+
+| Figure | Experiment | File |
+|---|---|---|
+| 1 | Scheduling Heuristics | `1_MRIS_heuristics.png` |
+| 2 | Knapsack Approaches | `2_MRIS_knapsack.png` |
+| 3 | Job Scaling | `3_scheduler_benchmark_jobs.png` |
+| 4 | Machine Scaling | `4_scheduler_benchmark_machines.png` |
+| 5 | Queueing Delay | `3_scheduler_benchmark_jobs_queuing_delay.png` |
+| 6 | Resource Scaling | `5_scheduler_benchmark_resources.png` |
+
+Figures 1-3 use the mixed-run plotting script:
+`experiments/generate_mixed_run_plots.py`.
+
+Their numerical summaries are available in the corresponding
+`figure*_mixed_run_stats.csv` files.
+
+Earlier single-run figures are preserved in
+`reproduction-plots/previous-single-run/`.
+
+### Key Results
+
+At 256,000 jobs, MRIS-WSJF achieved an average weighted
+completion time of 37.24, compared with:
+
+- PQ-WSJF: 57.96
+- OnlinePQ-WSJF: 70.58
+- BF-EXEC: 72.83
+- Tetris-instantaneous: 75.13
+
+These results support the original paper's observation that
+MRIS performs particularly well under heavier workloads.
+
+### Limitations
+
+The reproduction used fewer experimental repetitions than
+the original research, especially for larger workloads.
+
+Therefore, the results demonstrate comparable performance
+trends but provide more limited statistical evidence.
+
+### Attribution
+
+The original implementation belongs to Donney Fan and
+Ben Liang. This repository preserves their source code
+and Git history.
+
+The reproduction-specific commits contain our experiment
+outputs, regenerated figures, plotting utilities, and
+supporting documentation.

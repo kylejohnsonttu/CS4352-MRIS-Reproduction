@@ -50,3 +50,12 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+
+# Local reproduction files
+.DS_Store
+**/.DS_Store
+experiment-logs/
+mixed-run-plotting.log
+watch_256k.py
+experiments/data/azure_packing_2020_*.pickle.lz4
+experiments/data/packing_trace_zone_a_v1.sqlite
